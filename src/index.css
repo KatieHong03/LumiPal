@@ -1,0 +1,123 @@
+@import url('https://fonts.googleapis.com/css2?family=Andika&family=Quicksand:wght@400;500;600;700&family=Playfair+Display:ital,wght@0,400;0,700;1,400;1,700&display=swap');
+@import "tailwindcss";
+
+@theme {
+  --font-sans: "Quicksand", ui-sans-serif, system-ui, sans-serif;
+  --font-serif: "Playfair Display", ui-serif, Georgia, serif;
+  --font-child: "Andika", sans-serif;
+  
+  --color-geo-bg: #FDFBF7;
+  --color-geo-sidebar: #F4EBD0;
+  --color-geo-border: #E2D1B3;
+  --color-geo-text: #5D554D;
+  --color-geo-heading: #4A443E;
+  --color-geo-yellow: #FFF2CC;
+  --color-geo-yellow-border: #E9D5A3;
+  --color-geo-green: #D9EAD3;
+  --color-geo-green-border: #A9C4A1;
+  --color-geo-blue: #D9E9FA;
+  --color-geo-blue-border: #A9C1D9;
+  --color-geo-gold: #D4A017;
+  --color-geo-leaf: #5D965D;
+
+  --color-pastel-green: #e8f5e9;
+  --color-pastel-yellow: #fff9c4;
+  --color-pastel-blue: #e3f2fd;
+  --color-pastel-beige: #f5f5dc;
+  --color-elfin-brown: #8d6e63;
+  --color-elfin-primary: #a1887f;
+}
+
+@layer utilities {
+  .custom-scrollbar::-webkit-scrollbar {
+    width: 6px;
+  }
+  .custom-scrollbar::-webkit-scrollbar-track {
+    background: transparent;
+  }
+  .custom-scrollbar::-webkit-scrollbar-thumb {
+    background: var(--color-geo-border);
+    border-radius: 10px;
+  }
+  .custom-scrollbar::-webkit-scrollbar-thumb:hover {
+    background: var(--color-geo-gold);
+  }
+}
+
+@layer base {
+  body {
+    @apply bg-geo-bg text-geo-text antialiased overflow-hidden font-serif;
+  }
+}
+
+.geo-border {
+  border: 2px solid var(--color-geo-border);
+}
+
+.geo-border-green {
+  border: 2px solid var(--color-geo-green-border);
+}
+
+.geo-border-yellow {
+  border: 2px solid var(--color-geo-yellow-border);
+}
+
+.geo-rounded {
+  border-radius: 32px;
+}
+
+.geo-rounded-lg {
+  border-radius: 40px;
+}
+
+.geo-rounded-xl {
+  border-radius: 60px;
+}
+
+.wobbly-border {
+  border-radius: 60% 40% 70% 30% / 40% 60% 30% 70%;
+}
+
+.wobbly-border-soft {
+  border-radius: 255px 25px 225px 25px/25px 225px 25px 255px;
+}
+
+.hand-drawn-border {
+  border-radius: 255px 15px 225px 15px/15px 225px 15px 255px;
+  border: 2px solid theme('colors.stone.400');
+}
+
+@keyframes float {
+  0% { transform: translateY(0px) rotate(0deg); }
+  50% { transform: translateY(-10px) rotate(2deg); }
+  100% { transform: translateY(0px) rotate(0deg); }
+}
+
+.animate-float-slow {
+  animation: float 6s ease-in-out infinite;
+}
+
+.animate-float-medium {
+  animation: float 4s ease-in-out infinite;
+}
+
+.soft-shadow {
+  box-shadow: 0 10px 30px -5px rgba(212, 160, 23, 0.1);
+}
+
+.watercolor-bg {
+  background-image: radial-gradient(circle at 50% 50%, rgba(255,255,255,0.8) 0%, transparent 100%);
+  position: relative;
+}
+
+.watercolor-bg::after {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background: url("https://www.transparenttextures.com/patterns/soft-wallpaper.png");
+  opacity: 0.1;
+  pointer-events: none;
+}

@@ -1,0 +1,10 @@
+{
+  "name": "Remix: Remix: LumiPal",
+  "description": "A cozy, AI-powered learning companion where students teach their pal to solidify their own knowledge.",
+  "requestFramePermissions": [],
+  "majorCapabilities": [
+    "AI-powered dialogue",
+    "3D interactive environments",
+    "Educational path generation"
+  ]
+}
